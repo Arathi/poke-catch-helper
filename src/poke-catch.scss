@@ -1,0 +1,30 @@
+@mixin common {
+  --background-color: #1c2030;
+  --border-width: 2px;
+  --border-color: #333a52;
+  --border-radius: 16px;
+}
+
+@mixin panel {
+  --background-color: #10131f;
+  --border-radius: 12px;
+}
+
+@mixin dialog {
+  --background-color: #1c2030;
+}
+
+@mixin tooltip {
+  --background-color: #1c2030;
+}
+
+@mixin flex-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}

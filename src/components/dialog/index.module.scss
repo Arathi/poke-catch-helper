@@ -1,0 +1,56 @@
+.dialog {
+  /* keep */
+  --border-color: #2f67b1;
+  --border-width: 3px;
+
+  background-color: var(--background-color);
+  border-width: var(--border-width);
+  border-style: solid;
+  border-color: var(--border-color);
+  border-radius: var(--border-radius);
+  color: #ffffff;
+  padding: 0;
+
+  --background-color-header: #22508c;
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &::backdrop {
+    background-color: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(5px);
+  }
+
+  .header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    height: 64px;
+    background: linear-gradient(
+      to right,
+      var(--background-color-header),
+      var(--background-color)
+    );
+    padding: 0 16px;
+    border-bottom-color: var(--border-color);
+    border-bottom-width: var(--border-width);
+    border-bottom-style: solid;
+
+    .title {
+      /* keep */
+      font-weight: bold;
+      flex: 1;
+    }
+
+    .close {
+      /* keep */
+    }
+  }
+
+  .body {
+    /* keep */
+    padding: 16px;
+  }
+}

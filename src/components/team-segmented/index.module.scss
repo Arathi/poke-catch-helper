@@ -1,0 +1,89 @@
+.segmented {
+  /* keep */
+  --pokemon-width: 68px;
+  --pokemon-height: 56px;
+  --pokemon-scale: 0.5px;
+
+  .buttons {
+    /* keep */
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+
+    .team {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      --bc: #1c2030;
+
+      &.active {
+        --bc: red;
+      }
+
+      &.empty {
+        //
+      }
+    }
+  }
+
+  .tooltip {
+    /* keep */
+
+    position: fixed;
+    z-index: 1000;
+    padding: 8px;
+    font-size: 16px;
+    margin-top: 8px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    background-color: #10131f;
+    border-color: var(--border-color);
+    border-width: var(--border-width);
+    border-radius: 8px;
+    border-style: solid;
+
+    .title {
+      font-weight: bold;
+    }
+
+    .pokemons {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+
+      .pokemon {
+        background-color: #252a3d;
+        border-radius: 3px;
+        width: calc(68px * 0.6);
+        height: calc(56px * 0.6);
+
+        &.empty {
+          background-color: transparent;
+          border-style: dashed;
+          border-color: #252a3d;
+          border-width: 1px;
+        }
+
+        img {
+          width: calc(68px * 0.6);
+          height: calc(56px * 0.6);
+        }
+      }
+    }
+
+    .level {
+      .label {
+        color: gray;
+      }
+
+      .value {
+        color: white;
+      }
+    }
+  }
+}

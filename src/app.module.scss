@@ -1,0 +1,16 @@
+@use "./poke-catch.scss" as pc;
+
+#pch {
+  /* keep */
+  @include pc.common;
+}
+
+#container-1 {
+  /* keep */
+  @include pc.common;
+}
+
+#container-2 {
+  /* keep */
+  @include pc.common;
+}

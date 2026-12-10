@@ -1,0 +1,56 @@
+.collapse {
+  background-color: var(--background-color);
+
+  border-color: var(--border-color);
+  border-width: var(--border-width);
+  border-radius: var(--border-radius);
+  border-style: solid;
+  padding: 16px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  --fold-color: #757d93;
+  --fold-color-hover: #eef1f8;
+
+  .header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    .title {
+      margin-top: 0;
+      margin-bottom: 0;
+      flex: 1;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .fold {
+      font-size: 14px;
+      color: var(--fold-color);
+    }
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &.collapsed {
+    .fold {
+      transform: rotate(-90deg);
+    }
+
+    .body {
+      display: none;
+    }
+  }
+
+  &:hover {
+    .fold {
+      color: var(--fold-color-hover);
+    }
+  }
+}
