@@ -9,7 +9,7 @@ import {
   teamSwitchable,
 } from "@/signals";
 import {
-  teamIndex,
+  healths as healthsSignal,
   teamIndex as teamIndexSignal,
   teams as teamsSignal,
 } from "@/signals/team";
@@ -27,6 +27,10 @@ export class Agent {
       throw new Error("找不到按钮");
     }
     return element;
+  }
+
+  async sleep(t: number) {
+    return sleep(t);
   }
 
   // #region 扫描
@@ -82,6 +86,7 @@ export class Agent {
         });
 
       this.reloadTimeline();
+      this.reloadHealthBars();
     }
 
     if (screen == "map") {
@@ -93,6 +98,22 @@ export class Agent {
     }
   }
   // #endregion
+
+  // 重新加载血条
+  async reloadHealthBars() {
+    const selector = `#team-rail .tr-row .tr-hp i`;
+    const bars = document.querySelectorAll<HTMLElement>(selector);
+    const list: number[] = [];
+    for (const bar of bars) {
+      let health = 0;
+      const value = parseFloat(bar.style.width);
+      if (!isNaN(value)) {
+        health = value;
+      }
+      list.push(health);
+    }
+    healthsSignal.value = list;
+  }
 
   // #region 切换队伍
   async findTeamButtons(): Promise<NodeListOf<HTMLButtonElement>> {
@@ -107,28 +128,15 @@ export class Agent {
     const selector = `#app #screen-team #team-sets button${setProp}`;
     const button = document.querySelector<HTMLButtonElement>(selector);
     if (button == null) {
-      // GM.notification({
-      //   title: "PCH错误",
-      //   text: "找不到队伍切换按钮 " + selector,
-      // });
       throw new Error(`找不到队伍切换按钮：${selector}`);
     }
     return button;
   }
 
   async switchTeam(index: number) {
-    await this.switchPage("team");
-    await sleep(1);
-
     const button = await this.findTeamButton(index);
-    // const classNames = new Set(button.classList);
-    // if (classNames.has("on")) {
-    //   console.warn(`已经选择队伍 ${index + 1}`);
-    //   return;
-    // }
     button.click();
-    teamIndex.value = index;
-
+    teamIndexSignal.value = index;
     this.switchPage("adventure");
   }
 
@@ -176,13 +184,11 @@ export class Agent {
         status,
       } satisfies TimelineNode);
     });
+
     timelineNodes.value = nodes;
   }
 
   async reloadTeams() {
-    await this.switchPage("team");
-    await sleep(1);
-
     const buttons = await this.findTeamButtons();
     const teams: Team[] = [];
     let teamIndex: TeamIndex = 0;
@@ -222,8 +228,6 @@ export class Agent {
     }
     teamIndexSignal.value = teamIndex;
     teamsSignal.value = teams;
-
-    this.switchPage("adventure");
   }
   // #endregion
 
@@ -232,18 +236,22 @@ export class Agent {
     const selector = "#screen-map .mp-act .mp-restart";
     const button = document.querySelector<HTMLButtonElement>(selector);
     if (button == null) {
-      // GM.notification({
-      //   title: "PCH错误",
-      //   text: "找不到重新开始按钮 " + selector,
-      // });
       throw new Error(`找不窗口重新开始按钮：${selector}`);
     }
     return button;
   }
 
   async restart() {
-    const button = await this.findRestartButton();
-    button.click();
+    this.findRestartButton()
+      .then((button) => {
+        button.click();
+      })
+      .catch(() => {
+        GM.notification({
+          title: "PCH 错误",
+          text: "找不到【重新开始】按钮",
+        });
+      });
   }
   // #endregion
 
@@ -257,18 +265,22 @@ export class Agent {
     const selector = `#tabs button${screenProp}${catProp}`;
     const button = document.querySelector<HTMLButtonElement>(selector);
     if (button == null) {
-      GM.notification({
-        title: "PCH错误",
-        text: "找不到页面切换按钮 " + selector,
-      });
       throw new Error(`找不到页面切换按钮：${selector}`);
     }
     return button;
   }
 
   async switchPage(screen: Screen, cat?: string) {
-    const button = await this.findPageButton(screen, cat);
-    button.click();
+    this.findPageButton(screen, cat)
+      .then((button) => {
+        button.click();
+      })
+      .catch(() => {
+        GM.notification({
+          title: "PCH错误",
+          text: `找不到【页面切换】按钮 ${screen} / ${cat ?? ""}`,
+        });
+      });
   }
   // #endregion
 }

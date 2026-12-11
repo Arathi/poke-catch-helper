@@ -15,6 +15,8 @@ import { QuickPanel } from "./components/quick-panel";
 import { GM_info } from "$";
 
 import styles from "./app.module.scss";
+import { effect } from "@preact/signals";
+import { alive } from "./signals/team";
 
 type InjectPosition = "head" | "tail";
 
@@ -34,6 +36,14 @@ export function App() {
     injectContainer2();
 
     const timer = setInterval(eventLoop, 100);
+
+    effect(() => {
+      if (alive.value == 0) {
+        console.info("触发团灭事件");
+        agent.switchTeam(0);
+      }
+    });
+
     return () => {
       clearInterval(timer);
     };

@@ -8,8 +8,9 @@ import {
   teamSwitchable,
 } from "@/signals";
 import { useComputed } from "@preact/signals";
-import { agent } from "@/agent";
+import { agent, sleep } from "@/agent";
 import { timelineKey, timelineNodes } from "@/signals/timeline";
+import { alive } from "@/signals/team";
 
 export const QuickPanel = () => {
   const activePage = useComputed(() => {
@@ -56,6 +57,10 @@ export const QuickPanel = () => {
         <span className={styles.label}>时间轴：</span>
         <span className={styles.value}>{timeline}</span>
       </div>
+      <div className={styles.item}>
+        <span className={styles.label}>存活数量：</span>
+        <span className={styles.value}>{alive.value}</span>
+      </div>
       <div className={styles.item} style={{ display: "none" }}>
         <span className={styles.label}>可重开：</span>
         <span className={styles.value}>{restartable.value ? "是" : "否"}</span>
@@ -89,8 +94,11 @@ export const QuickPanel = () => {
           type="button"
           className="btn outline small"
           style={{ fontSize: 12 }}
-          onClick={() => {
-            agent.reloadTeams();
+          onClick={async () => {
+            await agent.switchPage("team");
+            await sleep(10);
+            await agent.reloadTeams();
+            await agent.switchPage("adventure");
           }}
         >
           重新加载

@@ -2,7 +2,7 @@ import { ReactNode, useMemo, useState } from "preact/compat";
 import { Button } from "../button";
 import styles from "./index.module.scss";
 import { teams, teamIndex } from "@/signals/team";
-import { agent } from "@/agent";
+import { agent, sleep } from "@/agent";
 
 export const TeamSegmented = () => {
   const [hoverTeamId, setHoverTeamId] = useState<number | null>(null);
@@ -35,7 +35,10 @@ export const TeamSegmented = () => {
             }}
             disabled={disabled}
             onClick={async () => {
-              agent.switchTeam(i);
+              await agent.switchPage("team");
+              await sleep(1);
+              await agent.switchTeam(i);
+              await agent.switchPage("adventure");
             }}
           >
             <span>{i + 1}</span>
