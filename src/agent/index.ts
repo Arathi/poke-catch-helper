@@ -1,5 +1,5 @@
 import { GM } from "$";
-import { Team, TeamIndex } from "@/domains/team";
+import { Pokemon, Team, TeamIndex } from "@/domains/team";
 import { NodeStatus, NodeType, TimelineNode } from "@/domains/timeline";
 import {
   started as startedSignal,
@@ -205,13 +205,23 @@ export class Agent {
           level = value;
         }
       }
-      const pokemons: number[] = [0, 0, 0, 0, 0, 0];
+      const pokemons: Pokemon[] = [];
       if (!empty) {
         const selector = ".ts-tip .ts-six .sprbox img[data-id]";
         const imgs = button.querySelectorAll<HTMLImageElement>(selector);
-        imgs.forEach((img, index) => {
+        imgs.forEach((img) => {
           const id = parseInt(img.dataset.id!);
-          pokemons[index] = id;
+          let texture = img.src;
+          if (texture.startsWith(location.origin)) {
+            texture = texture.substring(location.origin.length + 1);
+          }
+
+          const shiny = texture.indexOf("/shiny/") >= 0;
+          pokemons.push({
+            id,
+            shiny,
+            texture,
+          });
         });
       }
       const team = {

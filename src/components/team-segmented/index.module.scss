@@ -57,10 +57,9 @@
       gap: 8px;
 
       .pokemon {
+        // position: relative;
         background-color: #252a3d;
         border-radius: 3px;
-        width: calc(68px * 0.6);
-        height: calc(56px * 0.6);
 
         &.empty {
           background-color: transparent;
@@ -70,8 +69,10 @@
         }
 
         img {
-          width: calc(68px * 0.6);
-          height: calc(56px * 0.6);
+          // background-color: rgba(0, 255, 0, 0.2);
+          // position: absolute;
+          // width: calc(68px * 0.6);
+          // height: calc(56px * 0.6);
         }
       }
     }

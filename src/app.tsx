@@ -15,8 +15,7 @@ import { QuickPanel } from "./components/quick-panel";
 import { GM_info } from "$";
 
 import styles from "./app.module.scss";
-import { effect } from "@preact/signals";
-import { alive } from "./signals/team";
+import { SpriteBound, spriteBounds } from "./signals";
 
 type InjectPosition = "head" | "tail";
 
@@ -36,13 +35,7 @@ export function App() {
     injectContainer2();
 
     const timer = setInterval(eventLoop, 100);
-
-    effect(() => {
-      if (alive.value == 0) {
-        console.info("触发团灭事件");
-        agent.switchTeam(0);
-      }
-    });
+    parseAppJs();
 
     return () => {
       clearInterval(timer);
@@ -91,6 +84,27 @@ export function App() {
 
   function eventLoop() {
     agent.scan();
+  }
+
+  async function parseAppJs() {
+    let selector = "link[rel='preload'][as='script'][href*='bundle/app']";
+    const linkAppJs = document.head.querySelector<HTMLLinkElement>(selector);
+    if (linkAppJs == null) {
+      return;
+    }
+
+    const appJsRes = await fetch(linkAppJs.href);
+    const appJsSource = await appJsRes.text();
+
+    {
+      const matches = /SPRITE_BOUNDS=({.*?})/.exec(appJsSource);
+      if (matches != null) {
+        const json = matches[1];
+        const value = JSON.parse(json) as Record<string, SpriteBound>;
+        spriteBounds.value = value;
+        console.info("宝可梦贴图边界加载成功");
+      }
+    }
   }
 
   const pluginSettings = (

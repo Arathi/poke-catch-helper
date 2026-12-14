@@ -6,11 +6,12 @@ import {
   scanCounter,
   restartable,
   teamSwitchable,
+  spriteBounds,
 } from "@/signals";
 import { useComputed } from "@preact/signals";
 import { agent, sleep } from "@/agent";
 import { timelineKey, timelineNodes } from "@/signals/timeline";
-import { alive } from "@/signals/team";
+import { alive, healths } from "@/signals/team";
 
 export const QuickPanel = () => {
   const activePage = useComputed(() => {
@@ -49,7 +50,7 @@ export const QuickPanel = () => {
         <span className={styles.label}>当前页面：</span>
         <span className={styles.value}>{activePage}</span>
       </div>
-      <div className={styles.item}>
+      <div className={styles.item} style={{ display: "none" }}>
         <span className={styles.label}>扫描计数：</span>
         <span className={styles.value}>{scanCounter.value}</span>
       </div>
@@ -57,9 +58,11 @@ export const QuickPanel = () => {
         <span className={styles.label}>时间轴：</span>
         <span className={styles.value}>{timeline}</span>
       </div>
-      <div className={styles.item}>
+      <div className={styles.item} style={{ display: "none" }}>
         <span className={styles.label}>存活数量：</span>
-        <span className={styles.value}>{alive.value}</span>
+        <span className={styles.value}>
+          {alive.value} / {healths.value.length}
+        </span>
       </div>
       <div className={styles.item} style={{ display: "none" }}>
         <span className={styles.label}>可重开：</span>
@@ -69,6 +72,12 @@ export const QuickPanel = () => {
         <span className={styles.label}>可切队：</span>
         <span className={styles.value}>
           {teamSwitchable.value ? "是" : "否"}
+        </span>
+      </div>
+      <div className={styles.item}>
+        <span className={styles.label}>贴图边界：</span>
+        <span className={styles.value}>
+          加载完成 {Object.keys(spriteBounds.value).length} 条
         </span>
       </div>
 
@@ -90,9 +99,11 @@ export const QuickPanel = () => {
       </div>
       <div className={styles.title}>
         <span style={{ flex: 1 }}>切换队伍</span>
-        <button
-          type="button"
-          className="btn outline small"
+        <Button className="outline small" style={{ fontSize: 12 }}>
+          自动换队
+        </Button>
+        <Button
+          className="outline small"
           style={{ fontSize: 12 }}
           onClick={async () => {
             await agent.switchPage("team");
@@ -102,7 +113,7 @@ export const QuickPanel = () => {
           }}
         >
           重新加载
-        </button>
+        </Button>
       </div>
       <div className={styles.actions}>
         <TeamSegmented />

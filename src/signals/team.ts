@@ -14,9 +14,3 @@ export const alive = computed(() => {
   }
   return amount;
 });
-
-// effect(() => {
-//   if (alive.value == 0) {
-//     console.info("触发团灭事件");
-//   }
-// });

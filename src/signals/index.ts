@@ -2,10 +2,13 @@ import { effect, signal } from "@preact/signals";
 import { Page } from "@/domains/page";
 import { agent, sleep } from "@/agent";
 
+export type SpriteBound = [number, number, number, number];
+
 export const scanCounter = signal(0);
 export const started = signal(false);
 export const restartable = signal(false);
 export const teamSwitchable = signal(false);
+export const spriteBounds = signal<Record<string, SpriteBound>>({});
 
 export const activePage = signal<Page>({
   screen: "adventure",
